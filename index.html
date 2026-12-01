@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Banco Escolar · Banca móvil</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&display=swap">
+<style>
+:root{--bg:#f1f4f9;--card:#fff;--tx:#10223a;--mut:#5f6f86;--pri:#2547d0;--pri-t:#fff;--bd:#dde3ec;--neg:#c23b33;--pos:#0b8a69;--cardbg:linear-gradient(135deg,#17306b,#2547d0 60%,#3d6bff);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1322;--card:#142038;--tx:#e8edf6;--mut:#92a1ba;--pri:#6c8cff;--pri-t:#0b1322;--bd:#25324d;--neg:#ff7d74;--pos:#37d3a8;--cardbg:linear-gradient(135deg,#1c3a86,#2d55d8 60%,#4a77ff);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0b1322;--card:#142038;--tx:#e8edf6;--mut:#92a1ba;--pri:#6c8cff;--pri-t:#0b1322;--bd:#25324d;--neg:#ff7d74;--pos:#37d3a8;--cardbg:linear-gradient(135deg,#1c3a86,#2d55d8 60%,#4a77ff);color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--tx);font-family:"Sora",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:15px}
+#app{max-width:460px;margin:0 auto;min-height:100vh;padding:16px 16px 88px}
+h1{font-size:24px;margin:8px 0 4px}h2{font-size:17px;margin:20px 0 10px}
+.mut{color:var(--mut);font-size:13px}
+.logo{font-size:42px}
+.tabs{display:flex;gap:6px;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:4px;margin:20px 0 14px}
+.tabs button{flex:1;border:0;background:none;color:var(--mut);padding:10px;border-radius:9px;font:inherit;font-weight:600;cursor:pointer}
+.tabs button.on{background:var(--pri);color:var(--pri-t)}
+label{display:block;font-size:13px;color:var(--mut);margin:12px 0 5px}
+input{width:100%;padding:13px;border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--tx);font:inherit}
+input:focus,button:focus-visible{outline:2px solid var(--pri);outline-offset:1px}
+.btn{width:100%;margin-top:18px;padding:14px;border:0;border-radius:12px;background:var(--pri);color:var(--pri-t);font:inherit;font-weight:700;cursor:pointer}
+.btn.ghost{background:var(--card);color:var(--tx);border:1px solid var(--bd);margin-top:0}
+.msg{margin:14px 0 0;padding:11px 13px;border-radius:10px;font-size:13px;background:color-mix(in srgb,var(--neg) 14%,transparent);color:var(--neg)}
+.msg.ok{background:color-mix(in srgb,var(--pos) 14%,transparent);color:var(--pos)}
+header{display:flex;justify-content:space-between;align-items:center;padding:6px 0 14px}
+header b{font-size:17px}
+.out{border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:10px;padding:8px 12px;font:inherit;font-size:13px;cursor:pointer}
+.bank{background:var(--cardbg);color:#fff;border-radius:20px;padding:22px;min-height:170px;display:flex;flex-direction:column;justify-content:space-between}
+.bank .bal{font-size:34px;font-weight:700;letter-spacing:-.5px}
+.bank .num{font-size:15px;letter-spacing:2px;opacity:.9}
+.bank small{opacity:.75;font-size:12px}
+.acts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.acts button{background:var(--card);border:1px solid var(--bd);color:var(--tx);border-radius:14px;padding:14px 6px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;display:flex;flex-direction:column;gap:6px;align-items:center}
+.acts span{font-size:22px}
+.tx{display:flex;justify-content:space-between;gap:10px;padding:13px 0;border-bottom:1px solid var(--bd)}
+.tx:last-child{border:0}.tx .a{font-weight:700;white-space:nowrap}
+.pos{color:var(--pos)}.neg{color:var(--neg)}
+.panel{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:6px 16px}
+.panel.pad{padding:8px 16px 18px}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--bd);display:flex;justify-content:center;padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px))}
+nav div{display:flex;width:100%;max-width:460px}
+nav button{flex:1;border:0;background:none;color:var(--mut);font:inherit;font-size:11px;padding:8px 2px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px}
+nav button span{font-size:20px}nav button.on{color:var(--pri);font-weight:700}
+.empty{padding:22px 0;text-align:center;color:var(--mut);font-size:13px}
+.note{font-size:12px;color:var(--mut);text-align:center;margin-top:22px;line-height:1.5}
+.acct{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin-bottom:12px}
+.row{display:flex;gap:8px;margin-top:12px}.row input{flex:1;min-width:0}
+.row button{background:none;border:1px solid;border-radius:10px;padding:0 12px;font:inherit;font-weight:700;cursor:pointer}
+.row .add{color:var(--pos)}.row .sub{color:var(--neg)}.row .blk{color:var(--tx)}.row.two button{flex:1;padding:10px}
+select{flex:1;min-width:0;padding:13px;border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--tx);font:inherit}
+.tag{font-size:11px;font-weight:600;color:var(--neg);border:1px solid var(--neg);border-radius:6px;padding:2px 6px;margin-left:6px}
+details{margin-top:12px;border-top:1px solid var(--bd);padding-top:10px}summary{cursor:pointer;font-size:13px;color:var(--mut)}details .tx{padding:10px 0}
+</style>
+</head>
+<body>
+<div id="sy" class="note" style="max-width:460px;margin:8px auto -6px;padding:0 16px;text-align:left;font-size:11px"></div>
+<div id="app"></div>
+<script>
+const app=document.getElementById('app');
+let mem=null,ses=null,view='home',tab='login',note=null,adm=false,alogin=false,delAsk=null,bulkAsk=null,fq='',fst='all',rstAsk=null,pf=null,rc=null,svcAsk=null,revAsk=null;const openH=new Set();const DEFPW='0000';
+try{ses=sessionStorage.getItem('bm_s')}catch(e){}
+let cache={users:{}},synced={},pendingW={},q={},online=false,sync='wait',dirty=false,migrated=false;
+try{const x=JSON.parse(localStorage.getItem('bm_db'));if(x&&x.users)cache=x}catch(e){}
+const store={get(){return JSON.parse(JSON.stringify(cache))},
+set(d){for(const a in d.users){const t=d.users[a].txs;if(t&&t.length>400)t.length=400}cache=JSON.parse(JSON.stringify(d));saveLocal();pushRemote()}};
+function saveLocal(){try{localStorage.setItem('bm_db',JSON.stringify(cache))}catch(e){}}
+const SYM={local:'Modo local: los datos solo se guardan en este dispositivo.',wait:'Conectando con la nube…',ok:'Sincronizado: tus datos se actualizan en todos tus dispositivos.',slow:'No se pudo conectar con la nube todavía. Mostrando los datos de este dispositivo.',ro:'Acceso de solo lectura: los cambios no se guardan en la nube.',err:'Se perdió la conexión con la nube. Los cambios se guardan solo en este dispositivo.'};
+function sy(k){sync=k;const e=document.getElementById('sy');if(e)e.textContent=SYM[k]||''}
+function wr(a,fn){pendingW[a]=(pendingW[a]||0)+1;q[a]=(q[a]||Promise.resolve()).then(fn).then(()=>{if(sync==='err')sy('ok')}).catch(e=>{delete synced[a];sy(e&&e.code==='invalid_argument'?'ro':'err')}).then(()=>{pendingW[a]--})}
+function pushRemote(){if(!online)return;const us=cache.users;
+ for(const a in us){const str=JSON.stringify(us[a]);if(synced[a]!==str){synced[a]=str;const data=JSON.parse(str);wr(a,()=>api('PUT',a,data))}}
+ for(const a in synced){if(!(a in us)){delete synced[a];wr(a,()=>api('DELETE',a))}}}
+function onRemote(snap){const rem={};snap.docs.forEach(d=>{rem[d.id]=JSON.parse(JSON.stringify(d.data()))});let ch=false;
+ for(const a in rem){const str=JSON.stringify(rem[a]);if(synced[a]!==str&&!pendingW[a]){synced[a]=str;if(JSON.stringify(cache.users[a])!==str){cache.users[a]=rem[a];ch=true}}}
+ if(!snap.metadata.fromCache){for(const a in synced){if(!(a in rem)&&!pendingW[a]){delete synced[a];if(cache.users[a]){delete cache.users[a];ch=true}}}}
+ if(ch){saveLocal();softRender()}}
+function softRender(){const a=document.activeElement;if(a&&/^(INPUT|SELECT|TEXTAREA)$/.test(a.tagName)){dirty=true;return}dirty=false;render()}
+document.addEventListener('focusout',()=>{if(dirty)setTimeout(softRender,60)});
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>'$'+Number(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const fmtAcc=a=>a.replace(/(\d{4})(\d{4})(\d{2})/,'$1 $2 $3');
+const cur=()=>ses?store.get().users[ses]:null;
+async function H(p,s){const d=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s+p));return [...new Uint8Array(d)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+const rnd=()=>[...crypto.getRandomValues(new Uint8Array(8))].map(x=>x.toString(16).padStart(2,'0')).join('');
+function newAcc(db){let a;do{a=String(Math.floor(1e9+Math.random()*9e9))}while(db.users[a]);return a}
+function setNote(t,ok){note={t,ok}}
+
+function authView(){
+ return `<div style="text-align:center;padding-top:28px"><div class="logo">🏦</div><h1>Banco Escolar</h1>
+ <div class="mut">Simulación educativa. No es dinero real.</div></div>
+ <h2 style="margin-top:26px">Ingresar a tu cuenta</h2>
+ ${tab==='login'?`<form id="f-login"><label>Usuario</label><input name="user" autocomplete="username" autocapitalize="none" required>
+ <label>Contraseña</label><input name="pw" type="password" autocomplete="current-password" required><button class="btn">Ingresar</button></form>`
+ :`<form id="f-reg"><label>Nombre completo</label><input name="name" autocomplete="name" required>
+ <label>Usuario (3 a 20 caracteres: letras, números, punto o guion bajo)</label><input name="user" autocomplete="username" autocapitalize="none" required>
+ <label>Contraseña (mínimo 6 caracteres)</label><input name="pw" type="password" autocomplete="new-password" required>
+ <label>Repite la contraseña</label><input name="pw2" type="password" autocomplete="new-password" required><button class="btn">Crear cuenta</button></form>`}
+ ${noteHtml()}<p class="note">Las cuentas las crea el administrador del banco. Si aún no tienes una, solicítala allí.</p><p class="note"><button class="out" data-act="adm">Acceso administrador</button></p>`}
+function noteHtml(){if(!note)return'';const h=`<div class="msg ${note.ok?'ok':''}">${esc(note.t)}</div>`;return h}
+function txRow(t,au){const out=t.type==='out'||t.type==='pay'||(t.type==='adm'&&t.amt<0);const lbl=t.type==='pay'?'Pago de '+esc(t.peer):t.type==='dep'?'Depósito':t.type==='adm'?(out?'Débito':'Crédito')+' del banco':out?'Enviado a '+esc(t.peer):'Recibido de '+esc(t.peer);
+ return `<div class="tx"><div><div>${lbl}${t.rev?'<span class="tag" style="color:var(--mut);border-color:var(--mut)">Revertido</span>':''}</div><div class="mut">${esc(t.note||'')}${t.note?' · ':''}${new Date(t.t).toLocaleString('es-SV',{dateStyle:'short',timeStyle:'short'})}</div>${(t.type==='pay'||t.type==='out'||t.type==='in')&&!adm?`<button class="out" style="margin-top:6px;padding:4px 10px;font-size:12px" data-act="rc" data-id="${t.t}">Ver comprobante</button>`:''}${adm&&au?revCtl(au,t):''}</div>
+ <div class="a ${out?'neg':'pos'}"${t.rev?' style="text-decoration:line-through;opacity:.6"':''}>${out?'−':'+'}${money(Math.abs(t.amt))}</div></div>`}
+function home(u){const l=u.txs.slice(0,5);
+ return `${avisos(u)}<div class="bank"><small>Saldo disponible</small><div class="bal">${money(u.bal)}</div>
+ <div><div class="num">${fmtAcc(u.acc)}</div><small>${esc(u.name)}</small></div></div>
+ <div class="acts"><button data-v="send"><span>💸</span>Transferir</button><button data-v="pay"><span>🧾</span>Pagar servicios</button><button data-v="hist"><span>📋</span>Movimientos</button></div>
+ ${noteHtml()}<h2>Últimos movimientos</h2><div class="panel">${l.length?l.map(t=>txRow(t)).join(''):'<div class="empty">Aún no tienes movimientos. Haz tu primera transferencia.</div>'}</div>`}
+function send(u){return `<h2>Transferir dinero</h2><div class="panel pad"><form id="f-send">
+ <label>Número de cuenta destino (10 dígitos)</label><input name="to" inputmode="numeric" maxlength="10" required>
+ <label>Monto (USD)</label><input name="amt" inputmode="decimal" placeholder="0.00" required>
+ <label>Concepto (opcional)</label><input name="note" maxlength="40">
+ <label>Tu contraseña para confirmar</label><input name="pw" type="password" autocomplete="current-password" required>
+ <button class="btn">Enviar transferencia</button></form>${noteHtml()}</div>
+ <p class="note">Puedes probar enviando dinero a otra cuenta creada en este mismo navegador. Saldo disponible: ${money(u.bal)}.</p>`}
+function hist(u){return `<h2>Movimientos</h2><div class="panel">${u.txs.length?u.txs.map(t=>txRow(t)).join(''):'<div class="empty">Sin movimientos todavía.</div>'}</div>`}
+const SVC=[['luz','Energía eléctrica','💡',25],['agua','Agua potable','🚰',12],['tel','Telefonía móvil','📱',10],['net','Internet','🌐',30],['tv','Televisión por cable','📺',20]];
+function pay(u){return `<h2>Pagar servicios</h2>${noteHtml()}<div class="panel">${SVC.map(s=>`<div class="tx" style="align-items:center"><div><div>${s[2]} ${s[1]}</div><div class="mut">${money(s[3])}</div></div>${u.paid&&u.paid[s[0]]?'<span class="pos" style="font-weight:700">Pagado</span>':`<button class="out" style="background:var(--pri);color:var(--pri-t);border-color:var(--pri);font-weight:700" data-act="pay" data-k="${s[0]}">Pagar</button>`}</div>`).join('')}</div>
+ <p class="note">Pago simulado: el monto se descuenta de tu saldo (${money(u.bal)}) y queda en tus movimientos. Cada servicio se paga una sola vez hasta que el banco lo restablezca.</p>`}
+function revCtl(u,t){if(t.rev||t.isrev)return'';const key=u.acc+'|'+t.t+'|'+t.type,a=money(Math.abs(t.amt));
+ if(revAsk===key){let m;if(t.type==='out')m='Se devolverán '+a+' a '+esc(u.name)+' y se descontarán de '+esc(t.peer)+'.';else if(t.type==='in')m='Se descontarán '+a+' de '+esc(u.name)+' y se devolverán a '+esc(t.peer)+'.';else if(t.type==='pay')m='Se devolverán '+a+' a '+esc(u.name)+' y podrá pagar el servicio de nuevo.';else m=t.amt<0?'Se devolverán '+a+' a '+esc(u.name)+'.':'Se descontarán '+a+' de '+esc(u.name)+'.';
+  return `<div class="mut" style="margin-top:6px">${m}</div><div class="row two"><button class="sub" data-act="rev2" data-acc="${u.acc}" data-t="${t.t}" data-ty="${t.type}">Sí, revertir</button><button class="blk" data-act="revx">Cancelar</button></div>`}
+ return `<button class="out" style="margin-top:6px;padding:4px 10px;font-size:12px" data-act="rev" data-key="${key}">Revertir</button>`}
+function ntf(w,m){w.nt=w.nt||[];w.nt.unshift({t:Date.now(),m});if(w.nt.length>30)w.nt.length=30}
+function avisos(u){const n=u.nt||[];if(!n.length)return'';
+ return `<div class="panel" style="margin-bottom:14px;padding:4px 16px"><div class="tx" style="align-items:center"><b>Avisos (${n.length})</b><button class="out" data-act="nall">Cerrar todos</button></div>${n.slice(0,5).map((x,i)=>`<div class="tx" style="align-items:center"><div><div>${esc(x.m)}</div><div class="mut">${new Date(x.t).toLocaleString('es-SV',{dateStyle:'short',timeStyle:'short'})}</div></div><button class="out" data-act="ndel" data-i="${i}" aria-label="Cerrar aviso">\u2715</button></div>`).join('')}${n.length>5?`<div class="mut" style="padding:10px 0">Y ${n.length-5} más.</div>`:''}</div>`}
+function rcpView(u){const t=rc;if(!t)return home(u);
+ const R=(a,b)=>`<div class="tx"><span class="mut">${a}</span><b style="text-align:right">${b}</b></div>`,
+ ac=a=>a?'<br><span class="mut" style="font-weight:400">'+fmtAcc(a)+'</span>':'',
+ isPay=t.type==='pay',isIn=t.type==='in',
+ title=isPay?'Pago realizado':isIn?'Transferencia recibida':'Transferencia enviada',
+ fecha=new Date(t.t).toLocaleString('es-SV',{dateStyle:'medium',timeStyle:'short'}),
+ rows=isPay?R('Servicio',esc(t.peer))+((t.ref||t.note)?R('Contrato',esc(t.ref||(t.note||'').replace('Contrato ',''))):'')+R('Fecha',fecha)+R('Folio',esc(t.folio||'No disponible'))+R('Cuenta de origen',fmtAcc(u.acc))+R('Titular',esc(u.name))
+ :R('De',isIn?esc(t.peer)+ac(t.acc):esc(u.name)+ac(u.acc))+R('Para',isIn?esc(u.name)+ac(u.acc):esc(t.peer)+ac(t.acc))+(t.note?R('Concepto',esc(t.note)):'')+R('Fecha',fecha)+R('Folio',esc(t.folio||'No disponible'));
+ return `<h2>Comprobante</h2><div class="panel pad"><div style="text-align:center;padding:14px 0 6px"><div class="logo">\u2705</div><div class="mut">${title}</div><div style="font-size:30px;font-weight:700">${money(t.amt)}</div></div>${rows}<button class="btn" data-act="rcx">Listo</button></div>`}
+function mustView(u){return `<header><div><div class="mut">Hola,</div><b>${esc(u.name.split(' ')[0])}</b></div><button class="out" data-act="out">Cerrar sesión</button></header>
+ <h2>Crea tu contraseña</h2><div class="mut">Por seguridad, debes cambiar la contraseña inicial antes de usar tu cuenta.</div>
+ <div class="panel pad"><form id="f-pw"><label>Contraseña actual (la que te dio el banco)</label><input name="old" type="password" autocomplete="current-password" required>
+ <label>Nueva contraseña (mínimo 6 caracteres)</label><input name="pw" type="password" autocomplete="new-password" required>
+ <label>Repite la nueva contraseña</label><input name="pw2" type="password" autocomplete="new-password" required><button class="btn">Guardar y continuar</button></form>${noteHtml()}</div>`}
+function acct(u){return `<h2>Mi cuenta</h2><div class="panel pad"><div style="padding-top:10px"><b>${esc(u.name)}</b></div><div class="mut">@${esc(u.user||u.email)}</div><div class="mut">Cuenta ${fmtAcc(u.acc)}</div></div>
+ <h2>Cambiar contraseña</h2><div class="panel pad"><form id="f-pw"><label>Contraseña actual</label><input name="old" type="password" autocomplete="current-password" required>
+ <label>Nueva contraseña (mínimo 6 caracteres)</label><input name="pw" type="password" autocomplete="new-password" required>
+ <label>Repite la nueva contraseña</label><input name="pw2" type="password" autocomplete="new-password" required><button class="btn">Cambiar contraseña</button></form>${noteHtml()}</div>`}
+function shell(u){if(u.must)return mustView(u);const b=view==='send'?send(u):view==='pay'?pay(u):view==='rcp'?rcpView(u):view==='hist'?hist(u):view==='acct'?acct(u):home(u);
+ const nb=(v,i,l)=>`<button data-v="${v}" class="${view===v?'on':''}"><span>${i}</span>${l}</button>`;
+ return `<header><div><div class="mut">Hola,</div><b>${esc(u.name.split(' ')[0])}</b></div><button class="out" data-act="out">Cerrar sesión</button></header>${b}
+ <nav><div>${nb('home','🏠','Inicio')}${nb('send','💸','Transferir')}${nb('pay','🧾','Servicios')}${nb('hist','📋','Historial')}${nb('acct','👤','Cuenta')}</div></nav>`}
+function adminLogin(){return `<div style="padding-top:28px"><div class="logo">🛠️</div><h1>Administración</h1><div class="mut">Ingresa la contraseña de administrador.</div>
+ <form id="f-adm"><label>Contraseña</label><input name="pw" type="password" required><button class="btn">Entrar al panel</button></form>${noteHtml()}
+ <p class="note"><button class="out" data-act="aback">Volver al inicio de sesión</button></p></div>`}
+function adminView(){const us=Object.values(store.get().users),tot=us.reduce((s,u)=>s+u.bal,0);
+ return `<header><div><div class="mut">Modo administrador</div><b>Panel de administración</b></div><button class="out" data-act="aout">Salir</button></header>
+ <div class="panel pad"><div class="mut">Saldo total en el banco</div><div style="font-size:26px;font-weight:700">${money(tot)}</div><div class="mut">${us.length} ${us.length===1?'cuenta registrada':'cuentas registradas'}</div></div>
+ ${noteHtml()}<h2>Crear cuenta</h2><div class="panel pad"><form id="f-reg"><label>Nombre completo</label><input name="name" autocomplete="off" required>
+ <label>Usuario (3 a 20 caracteres: letras, números, punto o guion bajo)</label><input name="user" autocomplete="off" autocapitalize="none" required>
+ <div class="mut" style="margin-top:12px">La contraseña inicial de toda cuenta nueva es <b>${DEFPW}</b>. El cliente deberá cambiarla la primera vez que ingrese.</div>
+ <label>Saldo inicial en USD (opcional)</label><input name="bal" inputmode="decimal" placeholder="0.00" autocomplete="off"><button class="btn">Crear cuenta</button></form></div><h2>Ajuste a todas las cuentas</h2><div class="panel pad">${!us.length?'<div class="empty">Aún no hay cuentas registradas.</div>':bulkAsk?`<div style="padding-top:12px"><b>${bulkAsk.op==='add'?'Abonar':'Quitar'} ${money(bulkAsk.amt)} a cada una de las ${us.length} ${us.length===1?'cuenta':'cuentas'}</b><div class="mut" style="margin-top:4px">Concepto: ${esc(bulkAsk.c)}</div>${bulkAsk.op==='sub'?'<div class="mut" style="margin-top:4px">Las cuentas sin saldo suficiente se omitirán.</div>':''}<div class="row two"><button class="${bulkAsk.op==='add'?'add':'sub'}" data-act="bulk2">Confirmar</button><button class="blk" data-act="bulkx">Cancelar</button></div></div>`:`<form data-f="bulk"><label>Monto por cuenta (USD)</label><input name="amt" inputmode="decimal" placeholder="0.00" autocomplete="off" required><label>Concepto</label><input name="c" maxlength="40" placeholder="Ej. Bono de diciembre" autocomplete="off" required><div class="row two"><button class="add" value="add">Abonar a todas</button><button class="sub" value="sub">Quitar a todas</button></div></form>`}</div><h2>Pago de servicios</h2>${!us.length?'<div class="empty">Aún no hay cuentas registradas.</div>':SVC.map(s=>{const k=s[0],isP=u=>!!(u.paid&&u.paid[k]),np=us.filter(isP).length;return `<details class="panel" style="margin:0 0 10px;padding:6px 16px" data-a="s-${k}" ${openH.has('s-'+k)?'open':''}><summary style="padding:8px 0;color:var(--tx)"><b>${s[2]} ${s[1]}</b> <span class="mut">${np} de ${us.length} pagaron</span></summary>${np?(svcAsk===k?`<div class="row two"><button class="add" data-act="sall2" data-k="${k}">Sí, restablecer</button><button class="blk" data-act="sallx">Cancelar</button></div><div class="mut" style="margin-top:6px">Todos los clientes podrán pagar este servicio otra vez.</div>`:`<div class="row two"><button class="blk" data-act="sall" data-k="${k}">Restablecer a todos</button></div>`):''}${[...us].sort((a,b)=>isP(a)-isP(b)).map(u=>`<div class="tx" style="align-items:center"><div><div>${esc(u.name)}</div><div class="mut">@${esc(u.user||u.email)}${isP(u)?', pagó el '+new Date(u.paid[k]).toLocaleDateString('es-SV'):''}</div></div>${isP(u)?`<div style="display:flex;gap:8px;align-items:center"><span class="pos" style="font-weight:700">Pagó</span><button class="out" data-act="srst" data-acc="${u.acc}" data-k="${k}">Restablecer</button></div>`:'<span class="mut">Pendiente</span>'}</div>`).join('')}</details>`}).join('')}
+<h2>Cuentas</h2>${us.length?`<div class="row" style="margin:0 0 10px"><input id="fq" type="search" placeholder="Buscar por nombre, usuario o número" autocomplete="off" value="${esc(fq)}" style="flex:2"><select id="fst"><option value="all" ${fst==='all'?'selected':''}>Todas</option><option value="act" ${fst==='act'?'selected':''}>Activas</option><option value="blk" ${fst==='blk'?'selected':''}>Bloqueadas</option></select></div><div class="mut" id="fcount" style="margin:0 0 10px"></div>`:''}${us.length?us.map(u=>`<div class="acct" data-s="${esc((u.name+' '+(u.user||u.email)+' '+u.acc).toLowerCase())}" data-b="${u.blocked?1:0}"><b>${esc(u.name)}</b>${u.blocked?'<span class="tag">Bloqueada</span>':''}${u.must?'<span class="tag" style="color:var(--mut);border-color:var(--mut)">Contraseña inicial</span>':''}<div class="mut">@${esc(u.user||u.email)}</div><div class="mut">${fmtAcc(u.acc)}</div>
+ <div style="font-size:20px;font-weight:700;margin-top:6px">${money(u.bal)}</div>
+ <form data-f="adj" class="row" style="flex-wrap:wrap"><input type="hidden" name="acc" value="${u.acc}"><input name="c" maxlength="40" placeholder="Concepto" autocomplete="off" required style="flex:1 1 100%"><input name="amt" inputmode="decimal" placeholder="Monto" autocomplete="off" required><button class="add" value="add">Agregar</button><button class="sub" value="sub">Quitar</button></form>
+ ${rstAsk===u.acc?`<div class="row two"><button class="add" data-act="rst2" data-acc="${u.acc}">Sí, restablecer</button><button class="blk" data-act="rstx">Cancelar</button></div><div class="mut" style="margin-top:6px">La contraseña volverá a ser ${DEFPW} y el cliente deberá cambiarla al ingresar.</div>`:`<div class="row two"><button class="blk" data-act="rst" data-acc="${u.acc}">Restablecer contraseña</button></div>`}
+ ${delAsk===u.acc?`<div class="row two"><button class="sub" data-act="del2" data-acc="${u.acc}">Sí, eliminar</button><button class="blk" data-act="delx">Cancelar</button></div><div class="mut" style="margin-top:6px">Esta acción no se puede deshacer.</div>`:`<div class="row two"><button class="blk" data-act="blk" data-acc="${u.acc}">${u.blocked?'Desbloquear':'Bloquear'}</button><button class="sub" data-act="del" data-acc="${u.acc}">Eliminar</button></div>`}
+ <details data-a="${u.acc}" ${openH.has(u.acc)?'open':''}><summary>Movimientos (${u.txs.length})</summary>${u.txs.length?u.txs.slice(0,50).map(t=>txRow(t,u)).join(''):'<div class="empty">Sin movimientos.</div>'}</details></div>`).join('')+'<div class="empty" id="fempty" hidden>Ninguna cuenta coincide con el filtro.</div>':'<div class="empty">Aún no hay cuentas registradas.</div>'}`}
+function render(){let u=cur();if(ses&&(!u||u.blocked)){if(u)setNote('Tu cuenta está bloqueada. Contacta al administrador.');ses=null;u=null;try{sessionStorage.removeItem('bm_s')}catch(_){}}app.innerHTML=adm?adminView():alogin?adminLogin():u?shell(u):authView();if(adm)applyF()}
+function applyF(){const q=fq.trim().toLowerCase(),cards=document.querySelectorAll('.acct');let n=0;cards.forEach(c=>{const ok=(!q||c.dataset.s.includes(q))&&(fst==='all'||(fst==='blk')===(c.dataset.b==='1'));c.hidden=!ok;if(ok)n++});
+ const fc=document.getElementById('fcount'),fe=document.getElementById('fempty');if(fc)fc.textContent=(q||fst!=='all')?n+' de '+cards.length+' cuentas':cards.length+(cards.length===1?' cuenta':' cuentas');if(fe)fe.hidden=n>0||!cards.length}
+document.addEventListener('input',e=>{if(e.target.id==='fq'){fq=e.target.value;applyF()}});
+document.addEventListener('change',e=>{if(e.target.id==='fst'){fst=e.target.value;applyF()}});
+document.addEventListener('toggle',e=>{const d=e.target;if(d.dataset&&d.dataset.a){d.open?openH.add(d.dataset.a):openH.delete(d.dataset.a)}},true);
+
+document.addEventListener('click',async e=>{
+ const b=e.target.closest('[data-v],[data-tab],[data-act]');if(!b)return;
+ const d=b.dataset;
+ if(d.tab){tab=d.tab;note=null}
+ else if(d.v){view=d.v;note=null;pf=null}
+ else if(d.act==='out'){ses=null;try{sessionStorage.removeItem('bm_s')}catch(_){}view='home';tab='login';note=null}
+ else if(d.act==='adm'){alogin=true;note=null}
+ else if(d.act==='aback'){alogin=false;note=null}
+ else if(d.act==='aout'){adm=false;alogin=false;note=null;delAsk=null;bulkAsk=null;fq='';fst='all';rstAsk=null;svcAsk=null;revAsk=null}
+ else if(d.act==='blk'){const db=store.get(),u=db.users[d.acc];if(u){u.blocked=!u.blocked;store.set(db);setNote(u.blocked?'Cuenta de '+u.name+' bloqueada.':'Cuenta de '+u.name+' desbloqueada.',true)}}
+ else if(d.act==='del'){delAsk=d.acc;note=null}
+ else if(d.act==='delx'){delAsk=null}
+ else if(d.act==='rst'){rstAsk=d.acc;note=null}
+ else if(d.act==='rstx'){rstAsk=null}
+ else if(d.act==='rst2'){try{const db=store.get(),u=db.users[d.acc];if(u){u.salt=rnd();u.hash=await H(DEFPW,u.salt);u.must=true;store.set(db);setNote('Contraseña de '+u.name+' restablecida a '+DEFPW+'. Deberá cambiarla al ingresar.',true)}}catch(_){setNote('No se pudo restablecer la contraseña en este navegador.')}rstAsk=null}
+ else if(d.act==='pay'){const db=store.get(),me=db.users[ses],sv=SVC.find(x=>x[0]===d.k);if(me&&sv){if(me.paid&&me.paid[sv[0]])setNote('Ya pagaste '+sv[1]+'. El administrador debe restablecerlo para que puedas pagarlo de nuevo.');else if(me.bal<sv[3])setNote('Saldo insuficiente para pagar '+sv[1]+' ('+money(sv[3])+').');else{const now=Date.now(),tx={t:now,type:'pay',amt:sv[3],peer:sv[1],folio:'PS-'+now.toString(36).toUpperCase()+Math.floor(Math.random()*90+10)};me.bal=Math.round((me.bal-sv[3])*100)/100;me.txs.unshift(tx);me.paid=me.paid||{};me.paid[sv[0]]=now;store.set(db);rc=tx;view='rcp';note=null}}}
+ else if(d.act==='rc'){const u=cur(),t=u&&u.txs.find(x=>(x.type==='pay'||x.type==='out'||x.type==='in')&&String(x.t)===d.id);if(t){rc=t;view='rcp'}}
+ else if(d.act==='rcx'){rc=null;view='home';note=null}
+ else if(d.act==='ndel'){const db=store.get(),u=db.users[ses];if(u&&u.nt){u.nt.splice(+d.i,1);store.set(db)}}
+ else if(d.act==='nall'){const db=store.get(),u=db.users[ses];if(u){u.nt=[];store.set(db)}}
+ else if(d.act==='srst'){const db=store.get(),u=db.users[d.acc],s=SVC.find(x=>x[0]===d.k);if(u&&s&&u.paid){delete u.paid[d.k];ntf(u,'Ya puedes pagar de nuevo '+s[1]+'.');store.set(db);setNote('Se restableció '+s[1]+' para '+u.name+'. Ya puede pagarlo de nuevo.',true)}}
+ else if(d.act==='sall'){svcAsk=d.k;note=null}
+ else if(d.act==='sallx'){svcAsk=null}
+ else if(d.act==='sall2'){const db=store.get(),s=SVC.find(x=>x[0]===d.k);let n=0;if(s){for(const u of Object.values(db.users)){if(u.paid&&u.paid[d.k]){delete u.paid[d.k];ntf(u,'Ya puedes pagar de nuevo '+s[1]+'.');n++}}store.set(db);setNote('Se restableció '+s[1]+' para '+n+(n===1?' cliente.':' clientes.'),true)}svcAsk=null}
+ else if(d.act==='rev'){revAsk=d.key;note=null}
+ else if(d.act==='revx'){revAsk=null}
+ else if(d.act==='rev2'){revAsk=null;const db=store.get(),u=db.users[d.acc],t=u&&u.txs.find(x=>String(x.t)===d.t&&x.type===d.ty&&!x.rev&&!x.isrev);
+  if(!t)setNote('No se encontró el movimiento o ya fue revertido.');
+  else{const now=Date.now(),a=Math.abs(t.amt),push=(w,m,x)=>{w.bal=Math.round((w.bal+m)*100)/100;w.txs.unshift({t:now,type:'adm',amt:m,note:x,isrev:true});ntf(w,x+' ('+(m>0?'+':'−')+money(Math.abs(m))+')')};let err='';
+   if(t.type==='out'||t.type==='in'){const isOut=t.type==='out',cp=Object.values(db.users).find(x=>x!==u&&x.txs.some(y=>y.t===t.t&&y.type===(isOut?'in':'out')&&y.amt===t.amt&&!y.rev&&!y.isrev)),snd=isOut?u:cp,rcv=isOut?cp:u;
+    if(rcv&&rcv.bal<a)err='No se puede revertir: '+rcv.name+' no tiene saldo suficiente ('+money(rcv.bal)+').';
+    else{if(snd)push(snd,a,'Reversión: transferencia a '+(rcv?rcv.name:t.peer));if(rcv)push(rcv,-a,'Reversión: transferencia de '+(snd?snd.name:t.peer));if(cp){const y=cp.txs.find(y=>y.t===t.t&&y.type===(isOut?'in':'out')&&y.amt===t.amt&&!y.rev&&!y.isrev);if(y)y.rev=now}}
+   }else if(t.type==='pay'){const sv=SVC.find(x=>x[1]===t.peer);push(u,a,'Reversión: pago de '+t.peer);if(sv&&u.paid)delete u.paid[sv[0]]}
+   else{const dl=-t.amt;if(dl<0&&u.bal<-dl)err='No se puede revertir: '+u.name+' no tiene saldo suficiente ('+money(u.bal)+').';else push(u,dl,'Reversión: '+(t.note||'movimiento'))}
+   if(err)setNote(err);else{t.rev=now;store.set(db);setNote('Movimiento revertido.',true)}}
+  setTimeout(()=>window.scrollTo(0,0),0)}
+ else if(d.act==='bulkx'){bulkAsk=null}
+ else if(d.act==='bulk2'){const db=store.get(),b=bulkAsk;let ok=0,skip=0;if(b){const now=Date.now();for(const u of Object.values(db.users)){if(b.op==='sub'&&u.bal<b.amt){skip++;continue}u.bal=Math.round((u.bal+(b.op==='add'?b.amt:-b.amt))*100)/100;u.txs.unshift({t:now,type:'adm',amt:b.op==='add'?b.amt:-b.amt,note:b.c});ntf(u,(b.op==='add'?'El banco acreditó ':'El banco debitó ')+money(b.amt)+' en tu cuenta. Concepto: '+b.c+'.');ok++}store.set(db);setNote((b.op==='add'?'Se abonaron ':'Se quitaron ')+money(b.amt)+' en '+ok+(ok===1?' cuenta.':' cuentas.')+(skip?' Se omitieron '+skip+' por saldo insuficiente.':''),true)}bulkAsk=null}
+ else if(d.act==='del2'){const db=store.get(),u=db.users[d.acc];if(u){delete db.users[d.acc];store.set(db);setNote('Cuenta de '+u.name+' eliminada.',true)}delAsk=null}
+ render()});
+
+document.addEventListener('submit',async e=>{
+ e.preventDefault();const f=e.target,v=Object.fromEntries(new FormData(f));
+ if(f.id==='f-adm'){let ok=false;try{const r=await fetch('/api/admin',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({pw:v.pw})});ok=r.ok&&(await r.json()).ok}catch(_){}if(ok){adm=true;alogin=false;note=null}else setNote('Contraseña de administrador incorrecta o sin conexión.');render();return}
+ if(f.id==='f-pw'){try{const db=store.get(),me=db.users[ses];
+  if(!me)return;
+  if((await H(v.old,me.salt))!==me.hash)setNote('La contraseña actual es incorrecta.');
+  else if(v.pw.length<6)setNote('La nueva contraseña debe tener al menos 6 caracteres.');
+  else if(v.pw!==v.pw2)setNote('Las contraseñas nuevas no coinciden.');
+  else if(v.pw===v.old)setNote('La nueva contraseña debe ser distinta a la actual.');
+  else{const was=me.must;delete me.must;me.salt=rnd();me.hash=await H(v.pw,me.salt);store.set(db);setNote(was?'Contraseña creada. Ya puedes usar tu cuenta.':'Contraseña cambiada correctamente.',true)}
+ }catch(err){setNote('Este navegador no permite el cifrado necesario. Abre la página en una conexión segura (https).')}
+ render();return}
+ if(f.dataset.f==='bulk'){const op=e.submitter&&e.submitter.value,amt=Math.round(parseFloat(String(v.amt).replace(',','.'))*100)/100,c=v.c.trim();
+  if(!(amt>0))setNote('Escribe un monto mayor a cero.');else if(!c)setNote('Escribe el concepto.');else if(!Object.keys(store.get().users).length)setNote('No hay cuentas para ajustar.');else{bulkAsk={op,amt,c};note=null}
+  render();return}
+ if(f.dataset.f==='adj'){const db=store.get(),u=db.users[v.acc],op=e.submitter&&e.submitter.value,amt=Math.round(parseFloat(String(v.amt).replace(',','.'))*100)/100;
+  if(!u)setNote('La cuenta ya no existe.');else if(!(amt>0))setNote('Escribe un monto mayor a cero.');else if(op==='sub'&&amt>u.bal)setNote('No puedes quitar más de '+money(u.bal)+' a esta cuenta.');
+  else{u.bal=Math.round((u.bal+(op==='add'?amt:-amt))*100)/100;const cc=(v.c||'').trim()||'Ajuste del administrador';u.txs.unshift({t:Date.now(),type:'adm',amt:op==='add'?amt:-amt,note:cc});ntf(u,(op==='add'?'El banco acreditó ':'El banco debitó ')+money(amt)+' en tu cuenta. Concepto: '+cc+'.');store.set(db);setNote((op==='add'?'Se agregaron ':'Se quitaron ')+money(amt)+' a '+u.name+'.',true)}
+  render();return}
+ try{
+ if(f.id==='f-reg'){if(!adm)return;
+  const un=v.user.trim().toLowerCase(),nm=v.name.trim().replace(/\s+/g,' ');
+  if(nm.length<3)return setNote('Escribe tu nombre completo.'),render();
+  if(!/^[a-z0-9._]{3,20}$/.test(un))return setNote('El usuario debe tener de 3 a 20 caracteres: letras, números, punto o guion bajo.'),render();
+  
+  const ib=Math.round((parseFloat(String(v.bal||'0').replace(',','.'))||0)*100)/100;if(ib<0)return setNote('El saldo inicial no puede ser negativo.'),render();
+  const db=store.get();
+  if(Object.values(db.users).some(x=>(x.user||x.email)===un))return setNote('Ese usuario ya está en uso. Elige otro.'),render();
+  const salt=rnd(),acc=newAcc(db);
+  db.users[acc]={acc,name:nm,user:un,salt,hash:await H(DEFPW,salt),must:true,bal:ib,txs:ib>0?[{t:Date.now(),type:'adm',amt:ib,note:'Saldo inicial'}]:[]};
+  store.set(db);
+  setNote('Cuenta creada para '+nm+' (@'+un+'). Número de cuenta: '+fmtAcc(acc)+'. Contraseña inicial: '+DEFPW+'.',true);
+ }else if(f.id==='f-login'){
+  const un=v.user.trim().toLowerCase(),u=Object.values(store.get().users).find(x=>(x.user||x.email)===un);
+  if(!u||(await H(v.pw,u.salt))!==u.hash)return setNote('Usuario o contraseña incorrectos.'),render();
+  if(u.blocked)return setNote('Tu cuenta está bloqueada. Contacta al administrador.'),render();
+  ses=u.acc;try{sessionStorage.setItem('bm_s',ses)}catch(_){}view='home';note=null;
+ }else if(f.id==='f-send'){
+  const db=store.get(),me=db.users[ses],to=v.to.replace(/\D/g,''),amt=Math.round(parseFloat(String(v.amt).replace(',','.'))*100)/100;
+  if(!db.users[to])return setNote('No existe una cuenta con ese número.'),render();
+  if(db.users[to].blocked)return setNote('La cuenta destino no puede recibir transferencias en este momento.'),render();
+  if(to===ses)return setNote('No puedes transferir a tu propia cuenta.'),render();
+  if(!(amt>0))return setNote('Escribe un monto mayor a cero.'),render();
+  if(amt>me.bal)return setNote('Saldo insuficiente para esta transferencia.'),render();
+  if((await H(v.pw,me.salt))!==me.hash)return setNote('Contraseña incorrecta. No se envió el dinero.'),render();
+  const dst=db.users[to],now=Date.now(),n=v.note.trim();
+  me.bal=Math.round((me.bal-amt)*100)/100;dst.bal=Math.round((dst.bal+amt)*100)/100;
+  const folio='TR-'+now.toString(36).toUpperCase()+Math.floor(Math.random()*90+10),txo={t:now,type:'out',amt,peer:dst.name,note:n,acc:dst.acc,folio};me.txs.unshift(txo);dst.txs.unshift({t:now,type:'in',amt,peer:me.name,note:n,acc:me.acc,folio});ntf(dst,'Recibiste '+money(amt)+' de '+me.name+(n?'. Concepto: '+n:'')+'.');
+  store.set(db);rc=txo;view='rcp';note=null;
+ }}catch(err){setNote('Este navegador no permite el cifrado necesario. Abre la página en una conexión segura (https).')}
+ render()});
+render();
+async function api(method,acc,data){const r=await fetch('/api/users/'+encodeURIComponent(acc),{method,headers:{'Content-Type':'application/json'},body:data?JSON.stringify(data):undefined});if(!r.ok)throw{code:r.status===400||r.status===403?'invalid_argument':'unavailable'}}
+let ver=null;
+async function poll(){if(document.hidden)return;
+ try{const v=await(await fetch('/api/version',{cache:'no-store'})).json();
+  if(v.v!==ver){const r=await fetch('/api/users',{cache:'no-store'});if(!r.ok)throw 0;const all=await r.json();ver=v.v;online=true;
+   onRemote({docs:Object.keys(all).map(id=>({id,data:()=>all[id]})),metadata:{fromCache:false}})}
+  online=true;if(sync!=='ro')sy('ok');pushRemote()}
+ catch(e){sy(online?'err':'slow')}}
+sy('wait');poll();setInterval(poll,15000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)poll()});
+</script>
+</body>
+</html>
